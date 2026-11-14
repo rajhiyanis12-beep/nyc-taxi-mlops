@@ -39,7 +39,10 @@ def retrain(until: pd.Timestamp | None = None) -> dict:
     return result
 
 
+def summary(r: dict) -> str:
+    verdict = f"PROMOTED to v{r['version']}" if r["promoted"] else "NOT promoted: production stays"
+    return f"candidate MAE {r['candidate_mae']:.3f} | production MAE {r['production_mae']:.3f} | {verdict}"
+
+
 if __name__ == "__main__":
-    r = retrain(pd.Timestamp(sys.argv[1]) if len(sys.argv) > 1 else None)
-    print(f"candidate MAE {r['candidate_mae']:.3f} | production MAE {r['production_mae']:.3f}")
-    print(f"PROMOTED to v{r['version']}" if r["promoted"] else "NOT promoted: production stays")
+    print(summary(retrain(pd.Timestamp(sys.argv[1]) if len(sys.argv) > 1 else None)))

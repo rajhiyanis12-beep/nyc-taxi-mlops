@@ -108,7 +108,8 @@ if __name__ == "__main__":
         sys.exit(0)
     print("DRIFT ALERT: " + "; ".join(report["reasons"]))
     if "--retrain" in sys.argv:  # the retraining trigger
-        from taxi.retrain import retrain
+        from taxi.retrain import retrain, summary
 
-        retrain(until=pd.Timestamp(report["window"][1]))
+        # only data up to the end of the window: the trigger must not see the future
+        print("retrain: " + summary(retrain(until=pd.Timestamp(report["window"][1]))))
     sys.exit(2)
