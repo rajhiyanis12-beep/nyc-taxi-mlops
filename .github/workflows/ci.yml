@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          version: "0.13.0"
+          enable-cache: true
+      - run: uv sync --locked          # red if uv.lock and pyproject.toml disagree
+      - run: uv run ruff check .
+      - run: uv run pytest -q          # trains and registers a small model: no MLflow server needed
+
+  docker:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: docker build --target api -t taxi-api:ci .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name api -p 8000:8000 taxi-api:ci
+          sleep 10
+          # no registry on the runner: the service must start anyway and say so
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/health)" = "503"
+          curl -sf localhost:8000/openapi.json > /dev/null
+          docker logs api
+
+      - name: Push to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          IMAGE=ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr A-Z a-z):${GITHUB_SHA:0:7}
+          docker tag taxi-api:ci "$IMAGE"
+          docker push "$IMAGE"
