@@ -151,9 +151,7 @@ Commit before training, so that `git_dirty` is `False` and the commit really des
 - **A gate on retraining.** A candidate takes the alias only if it beats production on the
   most recent week, which neither model was trained on.
 - **Data rebuilt, not shipped.** `dvc repro` downloads from the TLC and aggregates. `dvc.lock`
-  pins the hash of every file, so a silent change at the source is detected. On a Windows
-  host DVC may add `isexec: true` lines to `dvc.lock` (the mounted files look executable):
-  the data hashes are what matters, and they do not change.
+  pins the hash of every file, so a silent change at the source is detected.
 - **CI without a server.** Tests train a small model on synthetic data and register it in a
   local MLflow store, so they run on a clean runner.
 

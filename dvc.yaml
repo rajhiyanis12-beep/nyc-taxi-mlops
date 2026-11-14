@@ -1,14 +1,17 @@
-# uv run dvc repro   rebuilds the data from the TLC source, step by step
+# dvc repro   rebuilds the data from the TLC source, step by step
+#
+# The scripts are not listed as dependencies on purpose: DVC records whether a file is
+# executable, and a repo mounted from Windows marks every file as executable, so dvc.lock
+# would differ from one machine to the next. After editing a script: dvc repro --force
 stages:
   download:
     cmd: python -m taxi.download
-    deps: [taxi/download.py]
     params: [data]
     outs:
       - data/raw:
           persist: true   # keep months already downloaded when the list changes
   aggregate:
     cmd: python -m taxi.aggregate
-    deps: [data/raw, taxi/aggregate.py]
+    deps: [data/raw]
     params: [data]
     outs: [data/hourly.parquet]
