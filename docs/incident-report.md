@@ -8,8 +8,8 @@ All times below are simulated time. Every row of the timeline has its drift repo
 
 ## Summary
 
-Taxi demand in New York started falling in the week of 9 March 2020 and collapsed after the
-16th. The monitor alerted at the first weekly check that contained the fall. The model in
+Taxi demand in New York started falling in the week of 9 March 2020 and collapsed from the
+13th: 243,000 pickups on 5 March, 10,000 on the 22nd. The monitor alerted at the first weekly check that contained the fall. The model in
 production (v1, trained on July to December 2019) went from a WAPE of 0.11 to 0.66 in three
 weeks. Retraining was triggered at every alert, but the quality gate refused the first two
 candidates, so v1 kept serving for two more weeks. The third candidate was promoted on
@@ -46,8 +46,10 @@ recent week, which neither model was trained on.
 
 - **Both signals fired at the same weekly check**, 9 to 15 March: PSI on `lag_1` at 0.43 and
   the WAPE ratio just above 1.5. The previous check (2 to 8 March) was clean, so with a weekly
-  monitor the detection delay is at most one week. Demand only started falling around the
-  12th, so in practice the alert came three to four days after the start.
+  monitor the detection delay is at most one week. Daily pickups were already 15 to 20% below
+  the previous week from 9 March (181,000 on the 11th against 228,000 on the 4th) and fell
+  sharply from the 13th (134,000, then 59,000 on the 15th), so the alert came two days after
+  the sharp fall.
 - **PSI was the louder signal.** One week later it was at 4.9 while the WAPE ratio was at 3.2.
   PSI needs no ground truth, so with an hourly or daily check it would have been the first
   to fire.
@@ -106,7 +108,7 @@ service: {'before': '8', 'after': '7'}
 ```
 
 2.4 seconds from the command to the API answering with `"model_version": "7"`, without a
-restart and without dropping a request. `python -m taxi.rollback 8` restored v8 the same way.
+restart. `python -m taxi.rollback 8` restored v8 the same way.
 
 ## What went well
 
