@@ -1,0 +1,22 @@
+data:
+  # reference period: what the model is trained on
+  train_months: ["2019-07", "2019-08", "2019-09", "2019-10", "2019-11", "2019-12"]
+  # held out, still "normal" demand
+  test_months: ["2020-01", "2020-02"]
+  # drift period: demand collapses in March 2020
+  drift_months: ["2020-03", "2020-04", "2020-05", "2020-06"]
+
+model:
+  learning_rate: 0.1
+  max_iter: 200
+  max_depth: 6
+  seed: 42
+
+monitor:
+  window_hours: 168        # look at the last week of logged predictions
+  psi_threshold: 0.2       # usual rule of thumb: > 0.2 = significant shift
+  wape_ratio_threshold: 1.5 # alert when live WAPE is 50% above the WAPE on the training period
+
+retrain:
+  train_weeks: 8           # sliding window used to retrain
+  holdout_weeks: 1         # last week kept to compare candidate and production
