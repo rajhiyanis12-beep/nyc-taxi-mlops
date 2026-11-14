@@ -1,0 +1,44 @@
+# docker compose up --build -d            MLflow on http://localhost:5000, the API on http://localhost:8000
+# docker compose run --rm tools <command>  data, training, monitoring, tests (see README)
+services:
+  mlflow:
+    build: {context: ., target: api}
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts "localhost:5000,127.0.0.1:5000,mlflow:5000"
+    ports: ["5000:5000"]
+    volumes: ["mlflow-data:/mlflow"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: {context: ., target: api}
+    env_file: [{path: .env, required: false}]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PREDICTION_LOG: /app/logs/predictions.jsonl
+    ports: ["8000:8000"]
+    volumes: ["./logs:/app/logs"]   # the monitor reads the prediction log from the repo folder
+    depends_on:
+      mlflow: {condition: service_healthy}
+
+  # not started by `up`: run one command at a time with `docker compose run --rm tools ...`
+  tools:
+    profiles: [tools]
+    build: {context: ., target: tools}
+    env_file: [{path: .env, required: false}]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_URL: http://api:8000
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR: "false"
+    volumes: [".:/app"]             # the repo itself: code, .git, data/, logs/, reports/
+    depends_on:
+      mlflow: {condition: service_healthy}
+
+volumes:
+  mlflow-data:
