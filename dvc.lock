@@ -1,0 +1,68 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m taxi.download
+    deps:
+    - path: taxi/download.py
+      hash: md5
+      md5: dd7ffc3e86df32f905ae40e904b24ef3
+      size: 943
+    params:
+      params.yaml:
+        data:
+          train_months:
+          - 2019-07
+          - 2019-08
+          - 2019-09
+          - 2019-10
+          - 2019-11
+          - 2019-12
+          test_months:
+          - 2020-01
+          - 2020-02
+          drift_months:
+          - 2020-03
+          - 2020-04
+          - 2020-05
+          - 2020-06
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 79fd4ed437e5dccbca83b1ce30cd215d.dir
+      size: 839516647
+      nfiles: 12
+  aggregate:
+    cmd: python -m taxi.aggregate
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 79fd4ed437e5dccbca83b1ce30cd215d.dir
+      size: 839516647
+      nfiles: 12
+    - path: taxi/aggregate.py
+      hash: md5
+      md5: e139cd10dd8ce7b5c2ea3f2e6c4d5ceb
+      size: 1931
+    params:
+      params.yaml:
+        data:
+          train_months:
+          - 2019-07
+          - 2019-08
+          - 2019-09
+          - 2019-10
+          - 2019-11
+          - 2019-12
+          test_months:
+          - 2020-01
+          - 2020-02
+          drift_months:
+          - 2020-03
+          - 2020-04
+          - 2020-05
+          - 2020-06
+    outs:
+    - path: data/hourly.parquet
+      hash: md5
+      md5: 8f420d521a8f9275e4669cfc67a75f48
+      size: 6682989

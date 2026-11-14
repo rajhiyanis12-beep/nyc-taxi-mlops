@@ -1,0 +1,14 @@
+# uv run dvc repro   rebuilds the data from the TLC source, step by step
+stages:
+  download:
+    cmd: python -m taxi.download
+    deps: [taxi/download.py]
+    params: [data]
+    outs:
+      - data/raw:
+          persist: true   # keep months already downloaded when the list changes
+  aggregate:
+    cmd: python -m taxi.aggregate
+    deps: [data/raw, taxi/aggregate.py]
+    params: [data]
+    outs: [data/hourly.parquet]
