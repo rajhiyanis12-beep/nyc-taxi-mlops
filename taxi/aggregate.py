@@ -35,7 +35,11 @@ def aggregate(files: list[Path], months: list[str], out: Path) -> None:
     start = pd.Timestamp(f"{months[0]}-01")
     end = pd.Timestamp(f"{months[-1]}-01") + pd.offsets.MonthBegin(1)
     out.parent.mkdir(parents=True, exist_ok=True)
-    duckdb.execute(
+    con = duckdb.connect()
+    # two threads: reading 12 files in parallel through a Docker bind mount runs out of memory,
+    # and a fixed thread count also makes the output file byte-for-byte reproducible
+    con.execute("SET threads = 2")
+    con.execute(
         QUERY.format(out=out.as_posix()),
         {"files": [f.as_posix() for f in files], "start": start.to_pydatetime(), "end": end.to_pydatetime()},
     )

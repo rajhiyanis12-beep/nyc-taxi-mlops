@@ -41,8 +41,8 @@ stages:
       nfiles: 12
     - path: taxi/aggregate.py
       hash: md5
-      md5: e139cd10dd8ce7b5c2ea3f2e6c4d5ceb
-      size: 1931
+      md5: cf1db12321853a7c6a06b2011cf95b6d
+      size: 2171
     params:
       params.yaml:
         data:
@@ -64,5 +64,5 @@ stages:
     outs:
     - path: data/hourly.parquet
       hash: md5
-      md5: 8f420d521a8f9275e4669cfc67a75f48
-      size: 6682989
+      md5: d6330a8dd0aa1964bb7b48cec3bcb611
+      size: 6691552
