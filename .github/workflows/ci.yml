@@ -41,9 +41,13 @@ jobs:
       - name: Smoke test
         run: |
           docker run -d --name api -p 8000:8000 taxi-api:ci
-          sleep 10
+          # wait until the server answers (at most 60 s), instead of guessing a delay
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/health) && break
+            sleep 2
+          done
           # no registry on the runner: the service must start anyway and say so
-          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/health)" = "503"
+          test "$code" = "503"
           curl -sf localhost:8000/openapi.json > /dev/null
           docker logs api
 

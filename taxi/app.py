@@ -12,6 +12,10 @@ from datetime import datetime
 
 os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
 os.environ.setdefault("MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR", "false")
+# MLflow retries a failed call about 7 times with backoff: with the registry down, the service
+# took 4 minutes to start. A service must fail fast and say why, so 2 retries of 5 s at most.
+os.environ.setdefault("MLFLOW_HTTP_REQUEST_MAX_RETRIES", "2")
+os.environ.setdefault("MLFLOW_HTTP_REQUEST_TIMEOUT", "5")
 
 import mlflow
 import pandas as pd
