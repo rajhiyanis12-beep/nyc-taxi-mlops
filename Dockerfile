@@ -18,9 +18,20 @@ RUN uv sync --locked --no-install-project
 CMD ["bash"]
 
 
-# --- api: the serving image. No pytest, ruff, dvc or duckdb in it.
-FROM base AS api
+# --- mlflow: the tracking server and model registry (full MLflow, with its UI)
+FROM base AS mlflow
+RUN uv sync --locked --no-default-groups --group server --no-install-project
+EXPOSE 5000
+
+
+# --- api: the serving image, built in two stages so uv itself stays out of it
+FROM base AS api-build
 RUN uv sync --locked --no-default-groups --no-install-project
+
+FROM python:3.12-slim AS api
+WORKDIR /app
+ENV PATH="/opt/venv/bin:$PATH"
+COPY --from=api-build /opt/venv /opt/venv
 COPY params.yaml .
 COPY taxi/ taxi/
 

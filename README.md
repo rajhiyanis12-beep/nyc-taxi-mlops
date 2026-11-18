@@ -152,6 +152,11 @@ Commit before training, so that `git_dirty` is `False` and the commit really des
   most recent week, which neither model was trained on.
 - **Data rebuilt, not shipped.** `dvc repro` downloads from the TLC and aggregates. `dvc.lock`
   pins the hash of every file, so a silent change at the source is detected.
+- **A small serving image.** The API depends on `mlflow-skinny`, the MLflow client without the
+  server and its UI; the full MLflow lives in a `server` dependency group used only by the MLflow
+  container and the tests. A two-stage build keeps uv out of the final image. The API image went
+  from 2.3 GB (517 MB compressed) to 836 MB (185 MB compressed): the first version was too big
+  for the free package storage of a private repository, and GHCR refused it.
 - **CI without a server.** Tests train a small model on synthetic data and register it in a
   local MLflow store, so they run on a clean runner.
 
@@ -170,5 +175,5 @@ taxi/        config, download, aggregate, features, train, register, app, monito
 tests/       unit tests (aggregation, features, PSI) and integration tests (API, promotion, rollback)
 docs/        incident report and the drift reports it quotes
 dvc.yaml     the data pipeline          params.yaml   periods, hyperparameters, thresholds
-Dockerfile   tools and serving images   compose.yaml  MLflow + API + tools
+Dockerfile   tools, MLflow and API images   compose.yaml  MLflow + API + tools
 ```

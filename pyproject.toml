@@ -2,29 +2,40 @@
 name = "nyc-taxi-mlops"
 version = "0.1.0"
 requires-python = ">=3.12"
+# What the API needs to serve a prediction, and nothing else: this is the serving image.
+# mlflow-skinny is the MLflow client (registry, model loading) without the server and its UI.
 dependencies = [
     "fastapi>=0.162.4",
-    "httpx>=0.28.1",
-    "mlflow>=3.18.0",
+    "mlflow-skinny>=3.18.0",
     "pandas>=3.1.1",
-    "pyarrow>=26.0.1",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.9.1",
+    "skops>=0.16.0",          # the format the models are saved in
     "uvicorn[standard]>=0.54.0",
 ]
 
 [dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-    "ruff>=0.17.4",
+# the full MLflow: tracking server, UI, SQLite store. Used by the mlflow container and the tests.
+server = [
+    "mlflow>=3.18.0",
 ]
+# building the data and operating the system: download, aggregate, train, replay, monitor, roll back
 pipeline = [
     "duckdb>=2.0.0",
     "dvc>=3.67.1",
+    "httpx>=0.28.1",
+    "pyarrow>=26.0.1",
+]
+dev = [
+    "httpx>=0.28.1",          # FastAPI's TestClient
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+    {include-group = "server"},   # the tests run their own MLflow store
 ]
 
 [tool.uv]
-default-groups = ["dev", "pipeline"]   # the Docker image installs neither: uv sync --no-default-groups
+# uv sync installs everything for development; the Docker images pick only what they need
+default-groups = ["dev", "pipeline"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
