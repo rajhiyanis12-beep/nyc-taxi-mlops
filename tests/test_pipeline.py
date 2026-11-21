@@ -59,3 +59,29 @@ def test_report_alerts_when_demand_collapses(hourly):
     alarm = build_report(feats, collapsed, actuals, thresholds)
     assert alarm["alert"]
     assert alarm["wape_ratio"] > 1.5
+
+
+def test_report_flags_only_the_silent_zone(hourly):
+    feats = add_features(hourly).assign(prediction=lambda d: d.lag_168, model_version="1")
+    cutoff = feats.ts.max() - pd.Timedelta(hours=168)
+    reference = feats[feats.ts <= cutoff]
+    recent = feats[feats.ts > cutoff]
+    thresholds = {
+        "psi_threshold": 0.2,
+        "wape_ratio_threshold": 1.5,
+        "zone_wape_ratio_threshold": 2.0,
+        "zone_min_pickups": 100,
+    }
+
+    calm = build_report(reference, recent, hourly, thresholds)
+    assert calm["flagged_zones"] == []
+    assert not calm["alert"]
+
+    actuals = hourly.copy()
+    actuals.loc[(actuals.zone == 20) & (actuals.ts > cutoff), "pickups"] = 0
+    alarm = build_report(reference, recent, actuals, thresholds)
+    assert alarm["alert"]
+    assert alarm["flagged_zones"] == [20]
+    zone_reasons = [reason for reason in alarm["reasons"] if reason.startswith("zone ")]
+    assert len(zone_reasons) == 1
+    assert zone_reasons[0].startswith("zone 20: live WAPE ")
