@@ -16,6 +16,8 @@ monitor:
   window_hours: 168        # look at the last week of logged predictions
   psi_threshold: 0.2       # usual rule of thumb: > 0.2 = significant shift
   wape_ratio_threshold: 1.5 # alert when live WAPE is 50% above the WAPE on the training period
+  zone_wape_ratio_threshold: 2.0 # allow more variation in an individual zone than in the aggregate
+  zone_min_pickups: 100          # minimum expected pickups per window, at the reference rate
 
 retrain:
   train_weeks: 8           # sliding window used to retrain
