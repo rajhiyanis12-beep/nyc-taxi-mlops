@@ -62,6 +62,28 @@ def build_report(reference: pd.DataFrame, current: pd.DataFrame, actuals: pd.Dat
     reasons = [f"PSI {c} = {s:.2f}" for c, s in scores.items() if s > thresholds["psi_threshold"]]
     if wape_ratio is not None and wape_ratio > thresholds["wape_ratio_threshold"]:
         reasons.append(f"live WAPE {live_wape:.2f} is {wape_ratio:.1f}x the reference WAPE {reference_wape:.2f}")
+
+    zone_threshold = thresholds.get("zone_wape_ratio_threshold", 2.0)
+    min_pickups = thresholds.get("zone_min_pickups", 100)
+    window_hours = thresholds.get("window_hours", 168)
+    reference_by_zone = dict(tuple(reference.groupby("zone")))
+    flagged_zones = []
+    for zone, live_zone in joined.groupby("zone"):
+        ref_zone = reference_by_zone.get(zone)
+        if ref_zone is None or ref_zone.pickups.mean() * window_hours < min_pickups:
+            continue
+        zone_reference_wape = wape(ref_zone.pickups, ref_zone.prediction)
+        if not zone_reference_wape:
+            continue
+        zone_live_wape = wape(live_zone.pickups, live_zone.prediction)
+        zone_ratio = zone_live_wape / zone_reference_wape
+        if zone_ratio > zone_threshold:
+            flagged_zones.append(int(zone))
+            reasons.append(
+                f"zone {zone}: live WAPE {zone_live_wape:.2f} is {zone_ratio:.1f}x "
+                f"its reference {zone_reference_wape:.2f}"
+            )
+
     return {
         "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "window": [str(current.ts.min()), str(current.ts.max())],
@@ -71,6 +93,7 @@ def build_report(reference: pd.DataFrame, current: pd.DataFrame, actuals: pd.Dat
         "live_wape": live_wape,
         "reference_wape": reference_wape,
         "wape_ratio": wape_ratio,
+        "flagged_zones": flagged_zones,
         "alert": bool(reasons),
         "reasons": reasons,
     }
