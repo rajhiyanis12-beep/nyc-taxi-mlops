@@ -103,10 +103,14 @@ t python -m taxi.retrain 2020-04-20                # candidate trained on recent
 t python -m taxi.rollback                          # or: go back one version
 ```
 
-An injected incident, for a drift that is not in the data:
+For the injected outage, start with production model v1 and an empty prediction log. Move
+any previous `logs/predictions.jsonl` aside first: the monitor scores the latest logged week.
 
 ```bash
-t python -m taxi.replay 2020-02-10 2020-02-17 --silence 161   # zone 161 reports 0 pickups
+t python -m taxi.replay 2020-02-10 2020-02-17 --silence 161
+t python -m taxi.monitor                           # flagged_zones: [161]
+t python -m taxi.replay 2020-02-17 2020-02-24
+t python -m taxi.monitor                           # OK: no drift
 ```
 
 What happened when we ran it is written up in [docs/incident-report.md](docs/incident-report.md).
@@ -148,8 +152,8 @@ Commit before training, so that `git_dirty` is `False` and the commit really des
   Live WAPE against the WAPE on the reference period, on the same zones, needs the real demand
   and fires later, but measures what matters. WAPE and not MAE: when demand collapses the
   absolute error shrinks with it, the relative error does not.
-- **A gate on retraining.** A candidate takes the alias only if it beats production on the
-  most recent week, which neither model was trained on.
+- **A gate on retraining.** The candidate must reduce production MAE by at least 2% on the
+  same held-out week. Change the threshold with `retrain.min_gain` in `params.yaml`.
 - **Data rebuilt, not shipped.** `dvc repro` downloads from the TLC and aggregates. `dvc.lock`
   pins the hash of every file, so a silent change at the source is detected.
 - **A small serving image.** The API depends on `mlflow-skinny`, the MLflow client without the
