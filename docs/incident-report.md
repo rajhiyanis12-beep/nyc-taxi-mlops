@@ -91,8 +91,16 @@ In the week of 10 to 16 February we replayed normal traffic with `--silence 161`
 
 - **PSI did not see it**: 0.03 on `lag_1`. One zone out of twenty is 5% of the rows, which is
   not enough to move a distribution computed over all zones.
-- **WAPE did**: 0.185, a ratio of 1.66, above the threshold. The service received lags of
-  zero for zone 161 and predicted almost nothing where real demand was high.
+- **Global WAPE alerted** at 0.185, or 1.66× the reference. The service received zero
+  lags for zone 161 and predicted almost nothing where real demand was high.
+- **Per-zone WAPE identified the affected feed** after the monitoring update.
+  The outage replay with production v1 flagged only zone 161:
+
+  ```text
+  DRIFT ALERT: live WAPE 0.18 is 1.7x the reference WAPE 0.11; zone 161: live WAPE 0.98 is 8.6x its reference 0.11
+  ```
+
+  The 17–23 February normal replay returned `flagged_zones: []` and `OK: no drift`.
 - **Correct response: neither retrain nor roll back.** The model is fine and the data feed is
   not. Retraining would teach the model the outage. We ran the monitor without `--retrain`
   for this week, and the next check (17 to 23 February) was clean once the feed was back.
@@ -130,11 +138,14 @@ restart. `python -m taxi.rollback 8` restored v8 the same way.
 
 ## Follow-up actions
 
+Since the original March incident, the retraining gate has been updated to require at
+least a 2% relative reduction in MAE. The historical promotion results above used the
+earlier gate.
+
 | Action | Why |
 |---|---|
 | Shorten the training window after an alert (2 to 3 weeks instead of 8) | Adapt in days, not weeks, when the break is sudden |
-| Require a minimum gain at the gate (for example 2% of MAE) | Avoid promoting a new version for noise |
 | Separate "inputs changed" (PSI) from "model is wrong" (WAPE) into two alert levels | PSI alone after a successful retraining should be a notice, not an alert |
-| Compute PSI and WAPE per zone as well as globally | Catch a single feed going silent |
+| Evaluate PSI per zone alongside aggregate PSI | Give an earlier local warning before actual pickup counts arrive |
 | Run the monitor daily | Detect within a day instead of a week |
 | Investigate the 10 May candidate | A training run that degrades that much should be understood, not only blocked |
