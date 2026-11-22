@@ -2,6 +2,7 @@
 Usage: python -m taxi.retrain [UNTIL]     e.g. python -m taxi.retrain 2020-04-15
 """
 import sys
+from math import isclose
 
 import mlflow
 import pandas as pd
@@ -23,7 +24,8 @@ def relative_gain(candidate_mae: float, production_mae: float) -> float:
 
 def should_promote(candidate_mae: float, production_mae: float, min_gain: float) -> bool:
     """The gate: promote only a gain of at least min_gain; a smaller gain is noise, not a better model."""
-    return relative_gain(candidate_mae, production_mae) >= min_gain
+    gain = relative_gain(candidate_mae, production_mae)
+    return gain > 0 and (gain >= min_gain or isclose(gain, min_gain, rel_tol=1e-12))
 
 
 def retrain(until: pd.Timestamp | None = None) -> dict:
