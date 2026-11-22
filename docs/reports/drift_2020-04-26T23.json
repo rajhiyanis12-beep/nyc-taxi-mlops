@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-11-22T14:18:56+00:00",
+  "window": [
+    "2020-04-20 00:00:00",
+    "2020-04-26 23:00:00"
+  ],
+  "rows": 3360,
+  "model_versions": [
+    "4"
+  ],
+  "psi": {
+    "lag_1": 3.4318237191649734,
+    "lag_24": 3.6097642465060527,
+    "prediction": 3.6733011033673724
+  },
+  "live_wape": 0.3177114918776834,
+  "reference_wape": 0.1279965942675055,
+  "wape_ratio": 2.4821870745535985,
+  "flagged_zones": [
+    48,
+    68,
+    79,
+    107,
+    132,
+    138,
+    141,
+    161,
+    162,
+    163,
+    164,
+    170,
+    230,
+    234,
+    236,
+    237,
+    238,
+    239
+  ],
+  "alert": true,
+  "reasons": [
+    "PSI lag_1 = 3.43",
+    "PSI lag_24 = 3.61",
+    "PSI prediction = 3.67",
+    "live WAPE 0.32 is 2.5x the reference WAPE 0.13",
+    "zone 48: live WAPE 0.28 is 2.2x its reference 0.13",
+    "zone 68: live WAPE 0.38 is 3.2x its reference 0.12",
+    "zone 79: live WAPE 0.36 is 2.6x its reference 0.14",
+    "zone 107: live WAPE 0.28 is 2.2x its reference 0.13",
+    "zone 132: live WAPE 0.57 is 3.4x its reference 0.17",
+    "zone 138: live WAPE 0.79 is 4.1x its reference 0.19",
+    "zone 141: live WAPE 0.29 is 2.6x its reference 0.11",
+    "zone 161: live WAPE 0.45 is 3.3x its reference 0.13",
+    "zone 162: live WAPE 0.32 is 2.6x its reference 0.12",
+    "zone 163: live WAPE 0.46 is 4.0x its reference 0.12",
+    "zone 164: live WAPE 0.44 is 3.6x its reference 0.12",
+    "zone 170: live WAPE 0.33 is 3.1x its reference 0.11",
+    "zone 230: live WAPE 0.42 is 3.4x its reference 0.12",
+    "zone 234: live WAPE 0.36 is 3.3x its reference 0.11",
+    "zone 236: live WAPE 0.26 is 2.1x its reference 0.13",
+    "zone 237: live WAPE 0.27 is 2.2x its reference 0.12",
+    "zone 238: live WAPE 0.27 is 2.2x its reference 0.12",
+    "zone 239: live WAPE 0.26 is 2.4x its reference 0.11"
+  ],
+  "production_version": "4",
+  "reference_period": [
+    "2020-02-17T00:00:00",
+    "2020-04-12T23:00:00"
+  ]
+}

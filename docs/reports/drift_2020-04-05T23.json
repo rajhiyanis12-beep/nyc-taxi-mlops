@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-11-22T14:16:37+00:00",
+  "window": [
+    "2020-03-30 00:00:00",
+    "2020-04-05 23:00:00"
+  ],
+  "rows": 3360,
+  "model_versions": [
+    "2"
+  ],
+  "psi": {
+    "lag_1": 6.970232035554161,
+    "lag_24": 7.1570989575947905,
+    "prediction": 6.942276236204968
+  },
+  "live_wape": 0.33741001162821194,
+  "reference_wape": 0.11172933383918521,
+  "wape_ratio": 3.019887437204759,
+  "flagged_zones": [
+    48,
+    68,
+    79,
+    107,
+    132,
+    138,
+    141,
+    142,
+    161,
+    162,
+    163,
+    164,
+    170,
+    186,
+    230,
+    234,
+    236,
+    237,
+    238,
+    239
+  ],
+  "alert": true,
+  "reasons": [
+    "PSI lag_1 = 6.97",
+    "PSI lag_24 = 7.16",
+    "PSI prediction = 6.94",
+    "live WAPE 0.34 is 3.0x the reference WAPE 0.11",
+    "zone 48: live WAPE 0.30 is 2.7x its reference 0.11",
+    "zone 68: live WAPE 0.46 is 4.2x its reference 0.11",
+    "zone 79: live WAPE 0.37 is 3.1x its reference 0.12",
+    "zone 107: live WAPE 0.31 is 2.9x its reference 0.11",
+    "zone 132: live WAPE 0.59 is 3.7x its reference 0.16",
+    "zone 138: live WAPE 0.71 is 4.0x its reference 0.18",
+    "zone 141: live WAPE 0.28 is 2.6x its reference 0.11",
+    "zone 142: live WAPE 0.29 is 2.3x its reference 0.13",
+    "zone 161: live WAPE 0.40 is 3.7x its reference 0.11",
+    "zone 162: live WAPE 0.33 is 3.2x its reference 0.10",
+    "zone 163: live WAPE 0.42 is 4.0x its reference 0.11",
+    "zone 164: live WAPE 0.49 is 4.6x its reference 0.11",
+    "zone 170: live WAPE 0.35 is 3.7x its reference 0.10",
+    "zone 186: live WAPE 0.34 is 2.5x its reference 0.14",
+    "zone 230: live WAPE 0.54 is 4.8x its reference 0.11",
+    "zone 234: live WAPE 0.37 is 4.0x its reference 0.09",
+    "zone 236: live WAPE 0.27 is 2.7x its reference 0.10",
+    "zone 237: live WAPE 0.29 is 3.2x its reference 0.09",
+    "zone 238: live WAPE 0.24 is 2.2x its reference 0.11",
+    "zone 239: live WAPE 0.29 is 3.0x its reference 0.10"
+  ],
+  "production_version": "2",
+  "reference_period": [
+    "2020-01-27T00:00:00",
+    "2020-03-22T23:00:00"
+  ]
+}
