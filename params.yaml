@@ -22,3 +22,4 @@ monitor:
 retrain:
   train_weeks: 8           # sliding window used to retrain
   holdout_weeks: 1         # last week kept to compare candidate and production
+  min_gain: 0.02           # promote only if the candidate's MAE is at least 2% below production's
