@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-22T14:21:09+00:00",
+  "window": [
+    "2020-05-11 00:00:00",
+    "2020-05-17 23:00:00"
+  ],
+  "rows": 3360,
+  "model_versions": [
+    "5"
+  ],
+  "psi": {
+    "lag_1": 1.4930509929657068,
+    "lag_24": 1.5510210589969846,
+    "prediction": 1.5461331423900568
+  },
+  "live_wape": 0.289667137088044,
+  "reference_wape": 0.16076960186674413,
+  "wape_ratio": 1.801753153112478,
+  "flagged_zones": [
+    68,
+    132,
+    138,
+    161,
+    163,
+    164,
+    170,
+    230
+  ],
+  "alert": true,
+  "reasons": [
+    "PSI lag_1 = 1.49",
+    "PSI lag_24 = 1.55",
+    "PSI prediction = 1.55",
+    "live WAPE 0.29 is 1.8x the reference WAPE 0.16",
+    "zone 68: live WAPE 0.38 is 2.5x its reference 0.15",
+    "zone 132: live WAPE 0.60 is 2.8x its reference 0.21",
+    "zone 138: live WAPE 0.58 is 2.7x its reference 0.21",
+    "zone 161: live WAPE 0.36 is 2.1x its reference 0.17",
+    "zone 163: live WAPE 0.41 is 2.6x its reference 0.16",
+    "zone 164: live WAPE 0.44 is 2.9x its reference 0.15",
+    "zone 170: live WAPE 0.32 is 2.2x its reference 0.15",
+    "zone 230: live WAPE 0.36 is 2.4x its reference 0.15"
+  ],
+  "production_version": "5",
+  "reference_period": [
+    "2020-03-02T00:00:00",
+    "2020-04-26T23:00:00"
+  ]
+}

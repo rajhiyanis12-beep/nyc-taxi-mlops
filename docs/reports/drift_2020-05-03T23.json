@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-11-22T14:19:42+00:00",
+  "window": [
+    "2020-04-27 00:00:00",
+    "2020-05-03 23:00:00"
+  ],
+  "rows": 3360,
+  "model_versions": [
+    "4"
+  ],
+  "psi": {
+    "lag_1": 3.3752658912596036,
+    "lag_24": 3.5094008570886532,
+    "prediction": 3.5329506139050473
+  },
+  "live_wape": 0.30785085085404695,
+  "reference_wape": 0.1279965942675055,
+  "wape_ratio": 2.405148766776219,
+  "flagged_zones": [
+    48,
+    68,
+    79,
+    107,
+    132,
+    138,
+    141,
+    142,
+    161,
+    162,
+    163,
+    164,
+    170,
+    186,
+    230,
+    234,
+    237,
+    238,
+    239
+  ],
+  "alert": true,
+  "reasons": [
+    "PSI lag_1 = 3.38",
+    "PSI lag_24 = 3.51",
+    "PSI prediction = 3.53",
+    "live WAPE 0.31 is 2.4x the reference WAPE 0.13",
+    "zone 48: live WAPE 0.26 is 2.1x its reference 0.13",
+    "zone 68: live WAPE 0.33 is 2.8x its reference 0.12",
+    "zone 79: live WAPE 0.36 is 2.6x its reference 0.14",
+    "zone 107: live WAPE 0.28 is 2.2x its reference 0.13",
+    "zone 132: live WAPE 0.62 is 3.7x its reference 0.17",
+    "zone 138: live WAPE 0.72 is 3.8x its reference 0.19",
+    "zone 141: live WAPE 0.24 is 2.1x its reference 0.11",
+    "zone 142: live WAPE 0.27 is 2.1x its reference 0.13",
+    "zone 161: live WAPE 0.45 is 3.3x its reference 0.13",
+    "zone 162: live WAPE 0.30 is 2.4x its reference 0.12",
+    "zone 163: live WAPE 0.47 is 4.0x its reference 0.12",
+    "zone 164: live WAPE 0.44 is 3.6x its reference 0.12",
+    "zone 170: live WAPE 0.31 is 2.9x its reference 0.11",
+    "zone 186: live WAPE 0.30 is 2.0x its reference 0.15",
+    "zone 230: live WAPE 0.50 is 4.1x its reference 0.12",
+    "zone 234: live WAPE 0.32 is 2.9x its reference 0.11",
+    "zone 237: live WAPE 0.27 is 2.3x its reference 0.12",
+    "zone 238: live WAPE 0.25 is 2.1x its reference 0.12",
+    "zone 239: live WAPE 0.26 is 2.4x its reference 0.11"
+  ],
+  "production_version": "4",
+  "reference_period": [
+    "2020-02-17T00:00:00",
+    "2020-04-12T23:00:00"
+  ]
+}

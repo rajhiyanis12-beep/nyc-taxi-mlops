@@ -181,3 +181,15 @@ docs/        incident report and the drift reports it quotes
 dvc.yaml     the data pipeline          params.yaml   periods, hyperparameters, thresholds
 Dockerfile   tools, MLflow and API images   compose.yaml  MLflow + API + tools
 ```
+
+## Team
+
+| Member | Contribution | Reviewed by |
+|---|---|---|
+| Yanis | Data pipeline, training and registry, FastAPI service, drift monitor, retraining and rollback, Docker images, CI, incident report | |
+| Rayan | Minimum relative gain at the quality gate (`retrain.min_gain`, `tests/test_retrain.py`) | Mohamed |
+| Mohamed | Per-zone WAPE in the monitor, to catch a single zone going silent | Jules |
+| Jules | Locust load test of `/predict` and the latency analysis in [Load test](#load-test) | Rayan |
+
+Each change after the first version went through a branch, a pull request reviewed by another
+member, and a green CI run. `git log` shows who wrote what.
