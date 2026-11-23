@@ -25,6 +25,8 @@ def test_gain_of_exactly_2_percent_is_promoted():
     # with values like 9.8 and 10, rounding could put the gain a hair below 0.02.
     assert relative_gain(98.0, 100.0) == MIN_GAIN
     assert should_promote(98.0, 100.0, MIN_GAIN)
+    assert should_promote(9.8, 10.0, MIN_GAIN)
+    assert not should_promote(9.800001, 10.0, MIN_GAIN)
 
 
 def test_perfect_production_is_never_replaced():

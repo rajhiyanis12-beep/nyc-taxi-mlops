@@ -187,6 +187,7 @@ restored v6 the same way.
 | List a zone only when it is far above the global ratio | To do | Keep the per-zone list for local failures, not city-wide shifts |
 | Shorten the training window after an alert (2 to 3 weeks instead of 8) | To do | Adapt in days, not weeks, when the break is sudden |
 | Separate "inputs changed" (PSI) from "model is wrong" (WAPE) into two alert levels | To do | PSI alone after a successful retraining should be a notice, not an alert |
+| Evaluate PSI per zone alongside aggregate PSI | To do | Give an earlier local warning before actual pickup counts arrive |
 | Measure the gate on a longer holdout | To do | One week is a noisy basis for a 2% decision |
 | Run the monitor daily | To do | Detect within a day instead of a week |
 | Investigate the 10 May candidate | To do | A training run that degrades that much should be understood, not only blocked |
